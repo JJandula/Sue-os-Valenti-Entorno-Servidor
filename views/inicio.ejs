@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sueños Valenti - Inicio</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8795/8795859.png">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <h1>🌌 Sueños Valenti</h1>
+        <p>Sesiones grupales para conectar con tu supra conciencia.</p>
+
+        <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 12px;">
+            
+            <% if (user) { %>
+                <p style="font-style: italic; opacity: 0.8; margin-bottom: 5px;">Bienvenido, <%= user.nombre %></p>
+                <a href="/perfil" class="button-link" style="background-color: var(--primary-color); color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    👤 Mi Perfil
+                </a>
+            <% } else { %>
+                <a href="/login" class="button-link" style="background-color: var(--primary-color); color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    🔑 Iniciar Sesión
+                </a>
+                <a href="/registro" style="color: var(--accent-color); text-decoration: none; font-weight: bold; font-size: 0.95rem;">
+                    📝 Crear una cuenta
+                </a>
+            <% } %>
+
+            <a href="/sesiones" style="color: var(--primary-color); text-decoration: none; font-weight: bold; margin-top: 5px;">
+                🧘 Ver Sesiones
+            </a>
+
+            <hr style="opacity: 0.1; margin: 15px 0;">
+            
+            <a href="/preferencias" style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">
+                ⚙️ Preferencias de Tema
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferencias - Sueños Valenti</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8795/8795859.png">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <h2>⚙️ Configuración</h2>
+        <p>Personaliza tu experiencia visual en el portal.</p>
+        
+        <div style="margin: 2rem 0; text-align: left;">
+            <label style="font-weight: bold; display: block; margin-bottom: 10px;">
+                Selecciona un tema:
+            </label>
+            <form action="/preferencias" method="POST">
+                <select name="theme" style="margin-bottom: 20px;">
+                    <option value="light" <%= theme === 'light' ? 'selected' : '' %>>☀️ Modo Claro</option>
+                    <option value="dark" <%= theme === 'dark' ? 'selected' : '' %>>🌙 Modo Oscuro</option>
+                </select>
+                <button type="submit">Guardar Cambios</button>
+            </form>
+        </div>
+
+        <div style="margin-top: 30px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+            <a href="/" style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">← Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>

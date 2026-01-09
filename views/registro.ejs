@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Sueños Valenti</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8795/8795859.png">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <h2>Únete a la Experiencia</h2>
+        
+        <% if(locals.errores && errores.length > 0) { %> 
+            <div style="margin-bottom: 20px;">
+                <% errores.forEach(function(msj) { %>
+                    <div style="color: #ff7675; background: rgba(255,118,117,0.1); padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #ff7675; font-size: 0.85rem; text-align: left; display: flex; align-items: center;">
+                        <span style="margin-right: 8px;">⚠️</span> <%= msj %>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+
+        <form action="/registro" method="POST">
+            <div style="text-align: left; margin-bottom: 10px;">
+                <label style="font-size: 0.8rem; font-weight: bold; opacity: 0.8;">Nombre completo:</label>
+                <input type="text" name="nombre" placeholder="Ej: Juan Pérez" value="<%= oldData.nombre || '' %>">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 10px;">
+                <label style="font-size: 0.8rem; font-weight: bold; opacity: 0.8;">Correo electrónico:</label>
+                <input type="email" name="email" placeholder="email@ejemplo.com" value="<%= oldData.email || '' %>">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 10px;">
+                <label style="font-size: 0.8rem; font-weight: bold; opacity: 0.8;">Edad:</label>
+                <input type="number" name="edad" placeholder="Mínimo 18" value="<%= oldData.edad || '' %>">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 10px;">
+                <label style="font-size: 0.8rem; font-weight: bold; opacity: 0.8;">Ciudad:</label>
+                <input type="text" name="ciudad" placeholder="Tu ciudad" value="<%= oldData.ciudad || '' %>">
+            </div>
+            
+            <p class="form-section-title">Intereses espirituales:</p>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" name="intereses" id="med" value="Meditación" 
+                <%= (oldData.intereses && (Array.isArray(oldData.intereses) ? oldData.intereses.includes('Meditación') : oldData.intereses === 'Meditación')) ? 'checked' : '' %>>
+                <label for="med">Meditación Profunda</label>
+            </div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" name="intereses" id="viaje" value="Viajes"
+                <%= (oldData.intereses && (Array.isArray(oldData.intereses) ? oldData.intereses.includes('Viajes') : oldData.intereses === 'Viajes')) ? 'checked' : '' %>>
+                <label for="viaje">Viajes Astrales</label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" name="intereses" id="cuan" value="Cuántica"
+                <%= (oldData.intereses && (Array.isArray(oldData.intereses) ? oldData.intereses.includes('Cuántica') : oldData.intereses === 'Cuántica')) ? 'checked' : '' %>>
+                <label for="cuan">Conciencia Cuántica</label>
+            </div>
+            
+            <button type="submit" style="margin-top: 20px;">Crear Cuenta</button>
+        </form>
+        
+        <div style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+            <a href="/" style="text-decoration: none; font-size: 0.9rem; color: var(--accent-color);">← Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Sueños Valenti</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8795/8795859.png">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <h1>Bienvenido</h1>
+        <p style="margin-bottom: 20px; opacity: 0.8;">Has conectado con la supra conciencia.</p>
+        
+        <div style="background: rgba(108, 92, 231, 0.1); padding: 20px; border-radius: 12px; border: 1px solid var(--primary-color); text-align: left; margin-bottom: 25px;">
+            <h3 style="margin-top: 0; color: var(--primary-color);">Tus Datos de Sesión:</h3>
+            <p style="margin: 5px 0;"><strong>📧 Email:</strong> <%= user.email %></p>
+        </div>
+
+        <nav style="margin-bottom: 30px;">
+            <a href="/sesiones" style="display: inline-block; margin: 10px; color: var(--accent-color); text-decoration: none; font-weight: bold;">🧘 Ir a mis sesiones</a>
+            <a href="/preferencias" style="display: inline-block; margin: 10px; color: var(--accent-color); text-decoration: none; font-weight: bold;">⚙️ Configuración</a>
+        </nav>
+
+        <hr style="opacity: 0.1; margin-bottom: 20px;">
+
+        <form action="/logout" method="POST">
+            <button type="submit" style="background-color: #ff7675; width: auto; padding: 10px 30px;">
+                Cerrar Sesión
+            </button>
+        </form>
+    </div>
+</body>
+</html>

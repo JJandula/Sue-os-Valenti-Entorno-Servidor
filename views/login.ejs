@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sueños Valenti</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8795/8795859.png">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <h2>Acceso al Portal</h2>
+        
+        <% if(error) { %>
+            <p style="color: #ff7675; background: rgba(255,118,117,0.1); padding: 10px; border-radius: 8px;">
+                <%= error %>
+            </p>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div style="text-align: left;">
+                <label style="font-weight: bold; font-size: 0.9rem;">Email (Usuario):</label>
+                <input type="email" name="email" placeholder="ejemplo@correo.com" required>
+            </div>
+            
+            <div style="text-align: left; margin-top: 15px;">
+                <label style="font-weight: bold; font-size: 0.9rem;">Contraseña:</label>
+                <input type="password" name="password" placeholder="••••" required>
+                <p style="font-size: 0.75rem; opacity: 0.7; margin-top: 5px;">Clave de acceso: <strong>1234</strong></p>
+            </div>
+
+            <button type="submit" style="margin-top: 20px;">Entrar</button>
+        </form>
+        
+        <div style="margin-top: 25px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 15px;">
+            <a href="/" style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">← Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>

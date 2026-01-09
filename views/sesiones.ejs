@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesiones - Sueños Valenti</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/8795/8795859.png">
+</head>
+<body class="<%= theme %>">
+    <div class="container">
+        <h1>✨ Nuestras Sesiones</h1>
+        <p>Experiencias diseñadas para tu expansión espiritual.</p>
+
+        <div style="margin-top: 2rem;">
+            <% sesiones.forEach(s => { %>
+                <div class="carrito-item" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;">
+                    <span style="font-weight: bold;"><%= s %></span>
+                    
+                    <form action="/carrito/add" method="POST" style="margin: 0;">
+                        <input type="hidden" name="sesionNombre" value="<%= s %>">
+                        <button type="submit" style="padding: 5px 15px; width: auto; font-size: 0.8rem;">
+                            <%= user ? 'Reservar' : 'Logueate para reservar' %>
+                        </button>
+                    </form>
+                </div>
+            <% }) %>
+        </div>
+
+        <% if(user) { %>
+            <hr style="margin: 2rem 0; opacity: 0.2;">
+            <h3>🧘 Tu Carrito Espiritual</h3>
+            <% if(carrito.length > 0) { %>
+                <ul style="padding: 0; text-align: left;">
+                    <% carrito.forEach(item => { %> 
+                        <li class="carrito-item" style="list-style: none; margin-bottom: 5px; border-left: 4px solid var(--primary-color); padding-left: 10px;">
+                            <%= item %>
+                        </li> 
+                    <% }) %>
+                </ul>
+                <form action="/carrito/vaciar" method="POST">
+                    <button type="submit" style="background-color: #ff7675; margin-top: 10px; width: auto; padding: 8px 20px;">Vaciar Carrito</button>
+                </form>
+            <% } else { %>
+                <p style="font-style: italic; opacity: 0.6;">Tu carrito está esperando ser llenado.</p>
+            <% } %>
+        <% } else { %>
+            <div style="margin-top: 2rem; padding: 15px; background: rgba(108, 92, 231, 0.1); border-radius: 8px;">
+                <p style="font-size: 0.9rem; margin: 0;">
+                    <a href="/login" style="color: var(--primary-color); font-weight: bold;">Inicia sesión</a> para gestionar tu carrito y reservar estas experiencias.
+                </p>
+            </div>
+        <% } %>
+
+        <div style="margin-top: 30px;">
+            <a href="/" style="color: var(--accent-color); text-decoration: none; font-size: 0.9rem;">← Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>
