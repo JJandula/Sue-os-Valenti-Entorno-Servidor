@@ -1,18 +1,1 @@
-[
-  {
-    "nombre": "Jose",
-    "email": "joseantify@gmail.com",
-    "edad": 18,
-    "ciudad": "Terrassa",
-    "intereses": [
-      "Meditación",
-      "Viajes",
-      "Cuántica"
-    ],
-    "carrito": [
-      "Conexión Astral",
-      "Limpieza de Aura",
-      "Viaje Cuántico"
-    ]
-  }
-]
+[]
